@@ -206,6 +206,33 @@
             z-index: 10;
         }
 
+        /* Стилі для міні-плеєра */
+        .audio-player {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .play-pause-btn {
+            background: #e0e0e0;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            flex-shrink: 0; /* Запобігає стисканню кнопки */
+        }
+
+        .play-pause-btn:hover { background: #ccc; }
+
+        .volume-slider {
+            width: 100%; /* Займає доступний простір */
+        }
+
         /* Поля вводу */
         .input-wrapper {
             display: flex;
@@ -438,39 +465,46 @@
                 <h2>3. Музичний набір</h2>
                 <div class="options-grid">
                     <label class="option-card">
-                        <input type="radio" name="music_genre" value="Хіти 90-тих" onchange="updateSelection(this)">
+                        <input type="radio" name="music_genre" value="Хіти 90-тих" onchange="updateSelection(this); stopAllMusic(this);">
                         <img src="./images/90y.png" alt="Хіти 90-тих">
                         <span>Хіти 90-тих</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/90y.mp3" preload="none"></audio></div>
                     </label>
                     <label class="option-card">
-                        <input type="radio" name="music_genre" value="Хіти 80-тих" onchange="updateSelection(this)">
+                        <input type="radio" name="music_genre" value="Хіти 80-тих" onchange="updateSelection(this); stopAllMusic(this);">
                         <img src="./images/80y.png" alt="Хіти 80-тих">
                         <span>Хіти 80-тих</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/80y.mp3" preload="none"></audio></div>
                     </label>
                     <label class="option-card">
-                        <input type="radio" name="music_genre" value="Хіти нульових" onchange="updateSelection(this)">
+                        <input type="radio" name="music_genre" value="Хіти нульових" onchange="updateSelection(this); stopAllMusic(this);">
                         <img src="./images/00y.png" alt="Хіти нульових">
                         <span>Хіти нульових</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/00y.mp3" preload="none"></audio></div>
                     </label>
                     <label class="option-card">
-                        <input type="radio" name="music_genre" value="Диско класика" onchange="updateSelection(this)">
+                        <input type="radio" name="music_genre" value="Диско класика" onchange="updateSelection(this); stopAllMusic(this);">
                         <img src="./images/disco.png" alt="Диско класика">
                         <span>Диско класика</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/disco.mp3" preload="none"></audio></div>
                     </label>
                     <label class="option-card">
-                        <input type="radio" name="music_genre" value="Класика шансон" onchange="updateSelection(this)">
+                        <input type="radio" name="music_genre" value="Класика шансон" onchange="updateSelection(this); stopAllMusic(this);">
                         <img src="./images/shanson.png" alt="Класика шансон">
                         <span>Класика шансон</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/shanson.mp3" preload="none"></audio></div>
                     </label>
                     <label class="option-card">
-                        <input type="radio" name="music_genre" value="Лише українські пісні" onchange="updateSelection(this)">
+                        <input type="radio" name="music_genre" value="Лише українські пісні" onchange="updateSelection(this); stopAllMusic(this);">
                         <img src="./images/ukrainian.png" alt="Лише українські пісні">
                         <span>Лише українські пісні</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/ukrainian.mp3" preload="none"></audio></div>
                     </label>
                     <label class="option-card">
-                        <input type="radio" name="music_genre" value="Сучасні пісні" onchange="updateSelection(this)">
+                        <input type="radio" name="music_genre" value="Сучасні пісні" onchange="updateSelection(this); stopAllMusic(this);">
                         <img src="./images/26y.png" alt="Сучасні пісні">
                         <span>Сучасні пісні</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/26y.mp3" preload="none"></audio></div>
                     </label>
                 </div>
             </section>
@@ -496,6 +530,7 @@
                 <div class="input-wrapper">
                     <input type="tel" id="phone" name="phone" class="text-input" placeholder="+380 (XX) XXX-XX-XX" maxlength="19" required>
                     <input type="text" id="fullName" name="fullName" class="text-input" placeholder="Прізвище Ім'я По батькові" required>
+                    <input type="email" id="email" name="email" class="text-input" placeholder="Електронна пошта (необов'язково)">
                 </div>
             </section>
 
@@ -663,7 +698,8 @@
                 "Музичний набір": formData.get('music_genre'),
                 "Спосіб доставки": formData.get('delivery'),
                 "Телефон клієнта": formData.get('phone'),
-                "ПІБ клієнта": formData.get('fullName')
+                "ПІБ клієнта": formData.get('fullName'),
+                "Email клієнта": formData.get('email') || 'Не вказано'
             };
 
             // Змінюємо текст кнопки, щоб користувач бачив процес завантаження
@@ -705,6 +741,48 @@
         setTimeout(() => {
             modal.style.display = 'none';
         }, 300); // Чекаємо на завершення CSS-анімації
+    }
+
+    // --- Функції для аудіоплеєра ---
+
+    // Зупиняє всі інші плеєри, крім поточного
+    function stopAllMusic(exceptThisButton) {
+        document.querySelectorAll('.audio-player').forEach(player => {
+            const button = player.querySelector('.play-pause-btn');
+            if (button !== exceptThisButton) {
+                const audio = player.querySelector('audio');
+                if (!audio.paused) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    button.textContent = '▶';
+                }
+            }
+        });
+    }
+
+    // Перемикає відтворення/паузу
+    function togglePlay(event, button) {
+        event.preventDefault(); // Запобігаємо вибору радіо-кнопки при кліці на плеєр
+        event.stopPropagation();
+
+        stopAllMusic(button); // Зупиняємо іншу музику
+
+        const audio = button.parentElement.querySelector('audio');
+        if (audio.paused) {
+            audio.play();
+            button.textContent = '❚❚';
+        } else {
+            audio.pause();
+            button.textContent = '▶';
+        }
+    }
+
+    // Встановлює гучність
+    function setVolume(event, slider) {
+        event.preventDefault();
+        event.stopPropagation();
+        const audio = slider.parentElement.querySelector('audio');
+        audio.volume = slider.value;
     }
 </script> 
 </body>

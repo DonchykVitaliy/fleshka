@@ -506,6 +506,12 @@
                         <span>Сучасні пісні</span>
                         <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/26y.mp3" preload="none"></audio></div>
                     </label>
+                    <label class="option-card">
+                        <input type="radio" name="music_genre" value="Remix вечірка" onchange="updateSelection(this); stopAllMusic(this);">
+                        <img src="./images/remix.png" alt="Remix вечірка">
+                        <span>Remix вечірка</span>
+                        <div class="audio-player"><button type="button" class="play-pause-btn" onclick="togglePlay(event, this)">▶</button><input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1" oninput="setVolume(event, this)"><audio src="./audio/remix.mp3" preload="none"></audio></div>
+                    </label>
                 </div>
             </section>
 
@@ -556,7 +562,7 @@
                 <li>Термін доставки залежить від перевізника (пошти).</li>
                 <li>Магазин відправляє товар протягом 1-2 днів після замолвення.</li>
                 <li>Не соромтесь повідомляти про брак або несправності, ми цінуємо кожного покупця!</li>
-                <li>Гарантія на пристрій — 7 днів з моменту отримання.</li>
+                <li>Гарантія на пристрій — 3 місяці з моменту отримання.</li>
                 <li>Якщо у Вас з'явились додаткові питання, то залиште замовлення і ми самі зв'яжемося з Вами!</li>
             </ul>
         </section>
@@ -598,9 +604,9 @@
             if (name === 'memory') {
                 const priceElement = document.getElementById('productPrice');
                 if (radioInput.value === '4ГБ') {
-                    priceElement.textContent = '250 грн';
-                } else if (radioInput.value === '8ГБ') {
                     priceElement.textContent = '300 грн';
+                } else if (radioInput.value === '8ГБ') {
+                    priceElement.textContent = '450 грн';
                 }
             }
         }
